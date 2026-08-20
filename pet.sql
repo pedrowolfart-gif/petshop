@@ -37,3 +37,30 @@ SELECT
     s.preco AS valor
 FROM animais a
 JOIN servicos s ON a.id_animal = s.id_servico;
+
+CREATE TABLE produtos(
+    id SERIAL PRIMARY KEY,
+    item VARCHAR(100) not null,
+    qtd_estoque int,
+    custo_unitario decimal(10, 2)
+)
+
+insert into produtos (item, qtd_estoque, custo_unitario)
+values
+('LCI', 8, 1000),
+('LCA', 6, 1000),
+('MXRF11', 50, 10.50),
+('CPFF11', 40, 8.90),
+('Tesouro selic', 3, 1200),
+('tesouro IPC', 2, 1500),
+('PETR4', 20, 38.50),
+('VALE3', 15, 65),
+('ITUB4', 25, 32)
+
+select * from produtos
+
+select 
+id,
+qtd_estoque,
+custo_unitario,
+(qtd_estoque * custo_unitario) as valor_total_estoque from produtos
